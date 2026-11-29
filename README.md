@@ -111,9 +111,9 @@ The script installs dependencies with Corepack/pnpm, generates the Prisma client
 127.0.0.1 secure-file-manager.dev
 ```
 
-Trust `certs/ca/root-ca.crt`, then open [https://secure-file-manager.dev:8443](https://secure-file-manager.dev:8443). PostgreSQL is available on port `5432` from your machine and on `db:5432` from the app container.
+Trust `certs/ca/root-ca.crt`, then open [https://secure-file-manager.dev:8443](https://secure-file-manager.dev:8443). PostgreSQL is available at `127.0.0.1:5432` on your machine and at `db:5432` inside Compose.
 
-`BETTER_AUTH_URL` must match the complete browser origin: `https://secure-file-manager.dev:8443` for this setup. A bare hostname or a stale `http://localhost:3000` value causes authentication origin errors. After changing `.env`, recreate the app container with `docker compose up -d --no-deps --force-recreate app`; a restart alone does not update container environment variables. Reload nginx with `docker compose exec -T nginx nginx -s reload` if the app's container address changes.
+`BETTER_AUTH_URL` must match the complete browser origin: `https://secure-file-manager.dev:8443` for this setup. A bare hostname or a stale `http://localhost:3000` value causes authentication origin errors. After changing `.env`, recreate affected containers with `docker compose up -d --force-recreate app worker` to load the new environment. nginx uses Docker DNS to rediscover the app after it is recreated.
 
 Useful commands:
 

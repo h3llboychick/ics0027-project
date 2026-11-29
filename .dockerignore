@@ -8,6 +8,7 @@ npm-debug.log*
 pnpm-debug.log*
 README.md
 docs
+output
 certs
 storage
 .mail-outbox

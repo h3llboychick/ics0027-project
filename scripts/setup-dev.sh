@@ -236,7 +236,7 @@ db_password="$(read_env POSTGRES_PASSWORD)"
 safe_url_component='^[-A-Za-z0-9._~]+$'
 [[ "$db_name" =~ $safe_url_component && "$db_user" =~ $safe_url_component && "$db_password" =~ $safe_url_component ]] \
   || die "PostgreSQL values must be URL-safe to build DATABASE_URL."
-write_env DATABASE_URL "postgresql://$db_user:$db_password@localhost:5432/$db_name"
+write_env DATABASE_URL "postgresql://$db_user:$db_password@127.0.0.1:5432/$db_name"
 
 if [[ -f "$CA_KEY" && -f "$CA_CERT" ]]; then
   openssl x509 -in "$CA_CERT" -noout -checkend 0 >/dev/null 2>&1 \
@@ -340,7 +340,7 @@ printf '\nStarting PostgreSQL before applying migrations...\n'
 printf 'Waiting for PostgreSQL to become ready...\n'
 db_ready=false
 for attempt in {1..60}; do
-  if (cd "$ROOT_DIR" && docker compose exec -T db pg_isready -q -U "$db_user" -d "$db_name") >/dev/null 2>&1; then
+  if (cd "$ROOT_DIR" && docker compose exec -T db pg_isready -q -h 127.0.0.1 -U "$db_user" -d "$db_name") >/dev/null 2>&1; then
     db_ready=true
     break
   fi
