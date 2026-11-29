@@ -43,7 +43,7 @@ Docker Compose simplifies deployment by defining and orchestrating all services 
 - A public `/api/health` liveness endpoint
 - Structured security logs with request IDs and no passwords, account-access tokens, encryption keys or file contents
 
-Checkpoint 3 implementation details are in [SECURITY_CONTROLS.md](docs/SECURITY_CONTROLS.md). Read the [draft report (PDF)](output/pdf/checkpoint3-report-draft.pdf), its [editable source](docs/REPORT_DRAFT.md), and the short progress notice in [checkpoint3.txt](checkpoint3.txt).
+The [final project report (PDF)](output/pdf/ICS0027-final-report.pdf) documents the implementation, test cases, results and operating limits. Checkpoint 3 implementation details are in [SECURITY_CONTROLS.md](docs/SECURITY_CONTROLS.md), with the progress notice in [checkpoint3.txt](checkpoint3.txt).
 
 ## Routes
 
@@ -168,7 +168,7 @@ To send to inboxes, set `EMAIL_PROVIDER=resend`, supply `RESEND_API_KEY`, and co
 
 ## Security & Threat Model
 
-File-operation state, API contracts, retries, migration and operating limits are documented in [FILE_OPERATIONS.md](docs/FILE_OPERATIONS.md). The [draft report](output/pdf/checkpoint3-report-draft.pdf) summarizes the security checks and their observed results.
+File-operation state, API contracts, retries, migration and operating limits are documented in [FILE_OPERATIONS.md](docs/FILE_OPERATIONS.md).
 
 For the original security architecture, threat analysis, and planned mitigations, see [THREAT_MODEL.md](docs/THREAT_MODEL.md). The implemented authentication and session policy is described in [AUTHENTICATION_AND_SESSION_MODEL.md](docs/AUTHENTICATION_AND_SESSION_MODEL.md).
 
