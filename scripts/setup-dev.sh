@@ -355,7 +355,8 @@ printf '\nBuilding and starting web, worker, and nginx...\n'
 (cd "$ROOT_DIR" && docker compose up --build -d app worker nginx)
 
 if [[ "$(read_env EMAIL_PROVIDER)" == console ]]; then
-  printf '\nLocal email is saved privately; read it with: docker compose exec app sh -c '\''cat .mail-outbox/*.txt'\''\n'
+  mkdir -p local_mail
+  printf '\nLocal email is saved privately; read it from local_mail folder in the root directory of the project \n'
 fi
 
 printf '\nSetup is complete. Secret values were not printed.\n'
